@@ -1,5 +1,4 @@
 import React from 'react';
-import { Github, Mail } from 'lucide-react';
 import { AppIcon } from '../components/AppIcon';
 
 /**
@@ -20,7 +19,7 @@ export const Footer: React.FC = () => {
             <span>Deadline Buddy</span>
           </a>
           <p className="text-xs text-[#605878] dark:text-[#A5A1B5]">
-            Made by Shreyansh Tiwari,Indore
+            Made by Shreyansh Tiwari, Indore
           </p>
         </div>
 
