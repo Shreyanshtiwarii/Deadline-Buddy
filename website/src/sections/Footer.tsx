@@ -20,13 +20,13 @@ export const Footer: React.FC = () => {
             <span>Deadline Buddy</span>
           </a>
           <p className="text-xs text-[#605878] dark:text-[#A5A1B5]">
-            Made by [Your Name], AITR Indore
+            Made by Shreyansh Tiwari, AITR Indore
           </p>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-[#554e6b] dark:text-[#A5A1B5]">
           <a
-            href="https://github.com/your-username/deadline-buddy"
+            href="https://github.com/Shreyanshtiwarii"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 transition-colors hover:text-[#7657e8] dark:hover:text-[#F5F3FF]"
@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
             <span>GitHub</span>
           </a>
           <a
-            href="mailto:contact@deadlinebuddy.app"
+            href="mailto:tshreyansh029@gmail.com"
             className="inline-flex items-center gap-1.5 transition-colors hover:text-[#7657e8] dark:hover:text-[#F5F3FF]"
           >
             <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -45,7 +45,7 @@ export const Footer: React.FC = () => {
             ·
           </span>
           <span className="text-[#6d6584] dark:text-[#8E89A3]">
-            © {year} Deadline Buddy. All rights reserved.
+            © {year} Shreyansh Tiwari. All rights reserved.
           </span>
         </div>
       </div>
