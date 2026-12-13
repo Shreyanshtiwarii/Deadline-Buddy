@@ -5,7 +5,7 @@ const expoConfig = require('eslint-config-expo/flat');
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*', 'android/*', 'ios/*', '.expo/*', 'node_modules/*', 'website/*'],
+    ignores: ['dist/*', 'android/*', 'ios/*', '.expo/*', 'node_modules/*'],
   },
   {
     // These tests pin process.env.TZ on line 1, before the modules under test are imported, on purpose.

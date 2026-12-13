@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Image, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -64,13 +64,7 @@ export default function DashboardScreen() {
     <ScreenScaffold title="Dashboard" bottomPadding={112} gap={20}>
       {/* Greeting */}
       <View style={{ paddingTop: 8, gap: 4 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 9999, backgroundColor: colors.surfaceContainerHigh }}>
-            <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: colors.tertiary }} />
-            <Text variant="labelSm" weight="medium" color="onSurfaceVariant" tracking={-0.2}>
-              Offline SQLite • In Sync
-            </Text>
-          </View>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end' }}>
           <Text variant="labelMd" weight="medium" color="onSurfaceVariant">
             {formatShortDate(now)}
           </Text>
@@ -88,13 +82,12 @@ export default function DashboardScreen() {
       {firstRun ? (
         <Fade>
           <Card style={{ borderRadius: 18, padding: 20, gap: 16, alignItems: 'center' }}>
-            <Image source={require('../../assets/images/buddy-mascot.png')} accessibilityIgnoresInvertColors accessibilityLabel="Deadline Buddy mascot" style={{ width: 96, height: 96 }} resizeMode="contain" />
             <View style={{ gap: 6, alignItems: 'center' }}>
               <Text variant="headlineSm" style={{ textAlign: 'center' }}>
                 Welcome to Deadline Buddy
               </Text>
               <Text variant="bodyMd" color="onSurfaceVariant" style={{ textAlign: 'center', maxWidth: 320 }}>
-                Add your first assignment and Buddy will remind you before it is due. Everything stays on this device.
+                Add your first assignment and Buddy will remind you before it is due.
               </Text>
             </View>
             <View style={{ alignSelf: 'stretch', gap: 10 }}>

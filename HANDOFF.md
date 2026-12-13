@@ -64,3 +64,12 @@ Things most likely to need a tweak when first run for real:
   error itself instead of a setState at the top of an effect.
 - scripts/build-ios-device.sh: falls back to installing the signed .app from the archive if `devicectl` rejects the .ipa.
 - README: current quick start and build table at the top.
+
+## 2026-12-12: removed offline / tech wording and the mascot image
+- Removed every user-facing mention of offline, SQLite, "on this device", "Zero Cloud", "100% Private" and similar from Dashboard, All Assignments, Add/Edit, Settings (header, Data & Backup, About), the app header pill, Backup panel and the error screen.
+- Removed the clock mascot image (Dashboard welcome card and the "Buddy Insight" card on Add/Edit) and deleted assets/images/buddy-mascot.png.
+- app.json: expo.extra.eas.projectId = 0a6d04c6-9b51-4c8b-be30-c1697d360c65.
+- Verified: `npm run check` (tsc + eslint + 162 tests) passes. Not verified on a device in this sandbox.
+- Add/Edit Assignment simplified: Title, Subject (still required by the database), Due date + time, Priority (Low/Medium/High), a single "Remind me" switch (uses the default reminder start/time from Settings; an existing assignment's custom times are kept), and optional Notes. Removed Countdown Velocity, T-minus, impact labels, Buddy Insight, the reminder start/time pickers and the pulse dot.
+- Settings: footer line "Built with passion by Shreyansh" at the bottom of the page, under About.
+- Header: profile icon (top-right, opened Settings) removed from every screen.

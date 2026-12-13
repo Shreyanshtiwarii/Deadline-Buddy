@@ -14,14 +14,6 @@ npx expo run:ios            # development build on the simulator (macOS + Xcode)
 npx expo start              # Metro only; Expo Go runs the app without native alarms
 ```
 
-## Download website (`website/`)
-
-The public download page lives in the same repo: `website/` (Vite + React + Tailwind, live download counter on Supabase).
-It is a separate project: `cd website && npm install && npm run dev`. The app's `npm run check` ignores it.
-Full publishing and update flow (APK -> GitHub Release -> Vercel with Root Directory `website` -> Supabase counter;
-`node scripts/bump-version.js patch` + a `v*` tag builds and releases the next APK via GitHub Actions):
-[`docs/WEBSITE_PUBLISH.md`](docs/WEBSITE_PUBLISH.md).
-
 ## Release builds
 
 | Platform | Command | Needs |

@@ -16,21 +16,6 @@ type Props = {
   onBack?: () => void;
 };
 
-function Avatar() {
-  const { colors } = useTheme();
-  const router = useRouter();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel="Open settings"
-      onPress={() => router.navigate('/settings')}
-      style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' }}
-    >
-      <Icon name="person" size={18} color={colors.onPrimary} />
-    </Pressable>
-  );
-}
-
 export function AppHeader({ title, back, onBack }: Props) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -82,27 +67,6 @@ export function AppHeader({ title, back, onBack }: Props) {
             </View>
           </View>
         )}
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          {back ? null : (
-            <View
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                gap: 6,
-                paddingVertical: 4,
-                paddingHorizontal: 10,
-                borderRadius: 9999,
-                backgroundColor: colors.surfaceContainerHigh,
-              }}
-            >
-              <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: colors.tertiary }} />
-              <Text variant="labelSm" color="onSurfaceVariant">
-                Offline SQLite
-              </Text>
-            </View>
-          )}
-          <Avatar />
-        </View>
       </View>
     </View>
   );

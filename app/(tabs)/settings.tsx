@@ -126,13 +126,7 @@ export default function SettingsScreen() {
             Settings
           </Text>
           <Text variant="bodySm" color="onSurfaceVariant">
-            Offline Personal Preferences
-          </Text>
-        </View>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 9999, backgroundColor: colors.surfaceContainerHigh }}>
-          <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.tertiary }} />
-          <Text variant="labelSm" weight="medium" color="onSurfaceVariant" tracking={0.3}>
-            Zero Cloud
+            Personal Preferences
           </Text>
         </View>
       </View>
@@ -252,7 +246,7 @@ export default function SettingsScreen() {
       {/* Local data */}
       <View style={{ gap: 8 }}>
         <SectionTitle icon="database" color={colors.tertiary}>
-          Local Data & Storage (SQLite)
+          Data & Backup
         </SectionTitle>
         <View style={{ padding: 16, borderRadius: 12, backgroundColor: colors.surfaceContainerLow, gap: 8 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -262,20 +256,12 @@ export default function SettingsScreen() {
               </View>
               <View>
                 <Text variant="labelMd" weight="semibold">
-                  Database Status
-                </Text>
-                <Text variant="bodySm" color="onSurfaceVariant">
-                  SQLite Local Instance
+                  Saved Data
                 </Text>
               </View>
             </View>
             <View style={{ alignItems: 'flex-end' }}>
-              <View style={{ paddingHorizontal: 10, paddingVertical: 2, borderRadius: 9999, backgroundColor: colors.tertiaryFixed }}>
-                <Text variant="labelSm" color="onTertiaryFixed">
-                  On-device
-                </Text>
-              </View>
-              <Text variant="labelSm" color="onSurfaceVariant" style={{ marginTop: 4 }}>
+              <Text variant="labelSm" color="onSurfaceVariant">
                 {records} Records ({kb} KB)
               </Text>
             </View>
@@ -324,11 +310,6 @@ export default function SettingsScreen() {
                 <Text variant="headlineSm" tracking={-0.3}>
                   Deadline Buddy
                 </Text>
-                <View style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: 9999, backgroundColor: colors.secondaryFixed }}>
-                  <Text variant="labelSm" color="onSecondaryFixed">
-                    Offline
-                  </Text>
-                </View>
               </View>
               <Text variant="labelMd" weight="medium" color="primaryAccent">
                 Never Miss a Deadline.
@@ -343,20 +324,10 @@ export default function SettingsScreen() {
               {versionLabel(Platform.OS, Constants)}
             </Text>
           </View>
-          <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12, padding: 14, borderRadius: 8, backgroundColor: colors.surfaceContainerHigh }}>
-            <View style={{ marginTop: 2 }}>
-              <Icon name="verified_user" size={22} color={colors.tertiary} filled />
-            </View>
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text variant="labelMd" weight="semibold">
-                100% Private & Autonomous
-              </Text>
-              <Text variant="bodySm" color="onSurfaceVariant" style={{ lineHeight: 20 }}>
-                No login, no cloud, no trackers. Your tasks and schedule never leave this device.
-              </Text>
-            </View>
-          </View>
         </Card>
+        <Text variant="labelMd" color="onSurfaceVariant" style={{ textAlign: 'center', paddingTop: 8 }}>
+          Built with passion by Shreyansh
+        </Text>
       </View>
 
       <OptionSheet

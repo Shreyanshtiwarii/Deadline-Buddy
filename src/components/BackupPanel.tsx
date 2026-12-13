@@ -180,9 +180,9 @@ export function BackupPanel() {
       </View>
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, backgroundColor: nudge ? alpha(colors.secondaryContainer, 0.22) : 'transparent' }}>
-        <Icon name={nudge ? 'info' : 'offline_pin'} size={16} color={nudge ? colors.secondary : colors.tertiary} filled />
+        <Icon name={nudge ? 'info' : 'check_circle'} size={16} color={nudge ? colors.secondary : colors.tertiary} filled />
         <Text variant="labelSm" color="onSurfaceVariant" style={{ flex: 1 }}>
-          {nudge ? `${lastAt == null ? "You haven't exported a backup yet" : `Last backup ${lastBackupLabel(lastAt).toLowerCase()}`}. Your data lives only on this device.` : `Last backup: ${lastBackupLabel(lastAt)}`}
+          {nudge ? `${lastAt == null ? "You haven't exported a backup yet" : `Last backup ${lastBackupLabel(lastAt).toLowerCase()}`}. Export one to keep your assignments safe.` : `Last backup: ${lastBackupLabel(lastAt)}`}
         </Text>
       </View>
 
@@ -225,7 +225,7 @@ export function BackupPanel() {
         {b ? (
           <>
             <Text variant="bodyMd" color="onSurfaceVariant">
-              This will delete the {plural(assignments.length, 'assignment')} currently on this device and load the backup instead. A safety copy of your current data is kept so you can undo.
+              This will delete the {plural(assignments.length, 'assignment')} currently in the app and load the backup instead. A safety copy of your current data is kept so you can undo.
             </Text>
             <View style={{ padding: 14, borderRadius: 12, backgroundColor: colors.surfaceContainerLow, gap: 4 }}>
               <Text variant="labelMd" weight="semibold" numberOfLines={1}>

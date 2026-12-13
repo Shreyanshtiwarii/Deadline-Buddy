@@ -16,12 +16,3 @@ build/
 *.jks
 *.ipa
 *.apk
-
-# website/ (Vite download site)
-website/node_modules/
-website/dist/
-website/.env
-
-credentials.json
-credentials/
-*.jks

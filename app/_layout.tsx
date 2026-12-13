@@ -33,7 +33,7 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
     <View accessibilityRole="alert" style={{ flex: 1, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
       <RNText style={{ color: c.onSurface, fontSize: 20, fontWeight: '600', textAlign: 'center' }}>Something went wrong</RNText>
       <RNText style={{ color: c.onSurfaceVariant, fontSize: 14, textAlign: 'center', marginTop: 8, maxWidth: 320 }}>
-        Deadline Buddy hit an unexpected problem. Your assignments are saved on this device and have not been changed.
+        Deadline Buddy hit an unexpected problem. Your assignments are safe and have not been changed.
       </RNText>
       <RNText selectable style={{ color: c.onSurfaceVariant, fontSize: 12, textAlign: 'center', marginTop: 12, maxWidth: 320 }}>
         {error.message}

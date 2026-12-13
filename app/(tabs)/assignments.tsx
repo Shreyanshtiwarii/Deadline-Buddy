@@ -91,12 +91,6 @@ export default function AssignmentsScreen() {
             <Text variant="headlineXlMobile" tracking={-0.5}>
               All Assignments
             </Text>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 }}>
-              <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.tertiary }} />
-              <Text variant="bodySm" color="onSurfaceVariant">
-                SQLite Local · Saved on this device
-              </Text>
-            </View>
           </View>
           {dueSoon > 0 ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 9999, backgroundColor: colors.surfaceContainerHigh }}>

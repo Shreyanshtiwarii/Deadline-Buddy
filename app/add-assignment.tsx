@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Image, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTheme } from '@/theme/ThemeProvider';
 import { alpha } from '@/theme/colors';
@@ -7,25 +7,22 @@ import { useAppStore } from '@/store/AppStore';
 import { useNow } from '@/hooks/useNow';
 import { Card } from '@/components/Card';
 import { useDateTimePicker } from '@/components/DateTimePickerHost';
-import { Icon, IconName } from '@/components/Icon';
-import { OptionSheet } from '@/components/OptionSheet';
-import { PulseDot } from '@/components/Pulse';
+import { Icon } from '@/components/Icon';
 import { ScreenScaffold } from '@/components/ScreenScaffold';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { Switch } from '@/components/Switch';
 import { Text } from '@/components/Text';
 import { useToast } from '@/components/Toast';
+import { formatDaysBefore } from '@/utils/format';
 import type { Priority, ReminderConfig } from '@/types';
-import { formatDaysBefore, formatTMinus, formatTotalHM } from '@/utils/format';
-import { addDays, dayName, formatHM, formatLongDate, formatTime, withTime } from '@/utils/time';
+import { addDays, formatHM, formatLongDate, formatTime, withTime } from '@/utils/time';
 
-const INTERVALS = [1, 2, 3, 4, 5, 7];
 const MODE = 'Chime & Pulse';
 
 function Label({ children, right, rightColor }: { children: string; right?: string; rightColor?: string }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-      <Text variant="labelSm" color="onSurfaceVariant" upper tracking={0.5}>
+      <Text variant="labelMd" weight="semibold" color="onSurfaceVariant">
         {children}
       </Text>
       {right ? (
@@ -34,30 +31,6 @@ function Label({ children, right, rightColor }: { children: string; right?: stri
         </Text>
       ) : null}
     </View>
-  );
-}
-
-function PickerRow({ icon, label, value, trailing, onPress, disabled }: { icon: IconName; label: string; value: string; trailing: IconName; onPress: () => void; disabled?: boolean }) {
-  const { colors } = useTheme();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${label}: ${value}`}
-      disabled={disabled}
-      onPress={onPress}
-      style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 8, borderRadius: 8, backgroundColor: colors.surfaceContainerLow, gap: 8, opacity: disabled ? 0.5 : 1 }}
-    >
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <Icon name={icon} size={18} color={colors.outline} />
-        <Text variant="bodyMd">{label}</Text>
-      </View>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, flexShrink: 1 }}>
-        <Text variant="labelMd" color="primaryAccent" numberOfLines={1} style={{ flexShrink: 1 }}>
-          {value}
-        </Text>
-        <Icon name={trailing} size={16} color={colors.primaryAccent} />
-      </View>
-    </Pressable>
   );
 }
 
@@ -83,7 +56,6 @@ export default function AddAssignmentScreen() {
   const [focusField, setFocusField] = useState<'title' | 'desc' | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [startOpen, setStartOpen] = useState(false);
   const [subjectOpen, setSubjectOpen] = useState(false);
   const [newCode, setNewCode] = useState('');
   const [newName, setNewName] = useState('');
@@ -94,7 +66,7 @@ export default function AddAssignmentScreen() {
   const [initialDue] = useState(editing?.dueAt);
   const errors = {
     title: title.trim().length === 0 ? 'Give the assignment a title.' : null,
-    subject: subjectId ? null : 'Pick a subject track.',
+    subject: subjectId ? null : 'Pick a subject.',
     due: dueAt <= now && dueAt !== initialDue ? 'Due date must be in the future.' : null,
   };
   const hasError = !!(errors.title || errors.subject || errors.due);
@@ -106,7 +78,7 @@ export default function AddAssignmentScreen() {
     setSubmitted(true);
     if (hasError) {
       tap();
-      toast.show('Please fix the highlighted fields', { icon: 'info', position: 'top' });
+      toast.show(errors.title ?? errors.subject ?? errors.due ?? 'Please check the form', { icon: 'info', position: 'top' });
       return;
     }
     const draft = { title, subjectId, description, priority, dueAt, reminder };
@@ -114,17 +86,11 @@ export default function AddAssignmentScreen() {
     else addAssignment(draft);
     success();
     setSaved(true);
-    toast.show(isEdit ? 'Changes saved' : 'Assignment scheduled!');
+    toast.show(isEdit ? 'Changes saved' : 'Assignment added');
     timer.current = setTimeout(leave, 650);
   };
 
   const dueDate = new Date(dueAt);
-  const remainingMs = dueAt - now;
-  const pace = remainingMs <= 0 ? 'Deadline already passed' : remainingMs < 12 * 3_600_000 ? 'Start now — tight window' : remainingMs < 48 * 3_600_000 ? 'Steady pace recommended' : 'Calm pacing recommended';
-  const impact = { high: ['Highest Impact', colors.error], medium: ['Moderate Impact', colors.secondary], normal: ['Low Impact', colors.tertiary] }[priority];
-  const reminderTime = new Date(withTime(now, reminder.hour, reminder.minute));
-  const isDefaultTime = reminder.hour === settings.reminderHour && reminder.minute === settings.reminderMinute;
-  const isDefaultStart = reminder.startDaysBefore === settings.reminderIntervalDays;
 
   const inputBase = {
     width: '100%' as const,
@@ -145,10 +111,7 @@ export default function AddAssignmentScreen() {
               Cancel
             </Text>
           </Pressable>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <PulseDot color={colors.primaryContainer} size={8} />
-            <Text variant="headlineSm">{isEdit ? 'Edit Assignment' : 'New Assignment'}</Text>
-          </View>
+          <Text variant="headlineSm">{isEdit ? 'Edit Assignment' : 'New Assignment'}</Text>
           <Pressable accessibilityRole="button" onPress={save} style={({ pressed }) => ({ paddingHorizontal: 16, paddingVertical: 6, borderRadius: 9999, backgroundColor: colors.primaryContainer, transform: [{ scale: pressed ? 0.95 : 1 }] })}>
             <Text variant="labelLg" color="onPrimary">
               Save
@@ -160,7 +123,7 @@ export default function AddAssignmentScreen() {
         <Card style={{ padding: 16, gap: 16 }}>
           <View style={{ gap: 4 }}>
             <Label right={submitted ? errors.title ?? undefined : undefined} rightColor={colors.error}>
-              Assignment Title
+              Title
             </Label>
             <TextInput
               value={title}
@@ -185,9 +148,7 @@ export default function AddAssignmentScreen() {
             />
           </View>
           <View style={{ gap: 4 }}>
-            <Label right="Required" rightColor={submitted && errors.subject ? colors.error : colors.primaryAccent}>
-              Subject Track
-            </Label>
+            <Label>Subject</Label>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 4 }} keyboardShouldPersistTaps="handled">
               <Pressable
                 accessibilityRole="button"
@@ -197,7 +158,7 @@ export default function AddAssignmentScreen() {
               >
                 <Icon name="add" size={16} color={colors.onSurfaceVariant} />
                 <Text variant="labelMd" color="onSurfaceVariant">
-                  Subject
+                  New
                 </Text>
               </Pressable>
               {subjects.map((s) => {
@@ -229,34 +190,10 @@ export default function AddAssignmentScreen() {
           </View>
         </Card>
 
-        {/* Notes */}
-        <Card style={{ padding: 16, gap: 4 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-            <Text variant="labelSm" color="onSurfaceVariant" upper tracking={0.5}>
-              Rubric & Notes
-            </Text>
-            <Icon name="edit_note" size={18} color={colors.outline} />
-          </View>
-          <TextInput
-            value={description}
-            onChangeText={setDescription}
-            onFocus={() => setFocusField('desc')}
-            onBlur={() => setFocusField(null)}
-            placeholder="Add notes, rubrics, submission links, or file requirements..."
-            placeholderTextColor={colors.outline}
-            accessibilityLabel="Rubric and notes"
-            multiline
-            numberOfLines={3}
-            textAlignVertical="top"
-            style={[inputBase, { fontSize: 14, lineHeight: 22, minHeight: 84, backgroundColor: focusField === 'desc' ? colors.surfaceContainer : colors.surfaceContainerLow }, { outlineStyle: 'none' } as object]}
-          />
-        </Card>
 
-        {/* Temporal target */}
-        <Card style={{ padding: 16, gap: 16 }}>
-          <Label right={formatTMinus(dueAt, now)} rightColor={dueAt < now ? colors.error : colors.primaryAccent}>
-            Temporal Target
-          </Label>
+        {/* Due date & time */}
+        <Card style={{ padding: 16, gap: 8 }}>
+          <Label>Due</Label>
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <Pressable
               accessibilityRole="button"
@@ -266,8 +203,8 @@ export default function AddAssignmentScreen() {
             >
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                 <Icon name="calendar_month" size={16} color={colors.onSurfaceVariant} />
-                <Text variant="labelSm" color="onSurfaceVariant" upper>
-                  Due Date
+                <Text variant="labelSm" color="onSurfaceVariant">
+                  Date
                 </Text>
               </View>
               <Text variant="labelLg" weight="medium" numberOfLines={1}>
@@ -282,8 +219,8 @@ export default function AddAssignmentScreen() {
             >
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                 <Icon name="schedule" size={16} color={colors.onSurfaceVariant} />
-                <Text variant="labelSm" color="onSurfaceVariant" upper>
-                  Deadline
+                <Text variant="labelSm" color="onSurfaceVariant">
+                  Time
                 </Text>
               </View>
               <Text variant="labelLg" weight="medium">
@@ -292,35 +229,15 @@ export default function AddAssignmentScreen() {
             </Pressable>
           </View>
           {errors.due ? (
-            <Text variant="labelSm" color="error" style={{ marginTop: -8 }}>
+            <Text variant="labelSm" color="error">
               {errors.due}
             </Text>
           ) : null}
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 10, borderRadius: 8, backgroundColor: colors.surfaceContainerLow, gap: 8 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 }}>
-              <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: colors.primaryFixed, alignItems: 'center', justifyContent: 'center' }}>
-                <Icon name="hourglass_top" size={16} color={colors.primaryAccent} />
-              </View>
-              <View style={{ flexShrink: 1 }}>
-                <Text variant="labelSm" weight="semibold">
-                  Countdown Velocity
-                </Text>
-                <Text variant="bodySm" color="onSurfaceVariant" numberOfLines={1}>
-                  {pace}
-                </Text>
-              </View>
-            </View>
-            <Text variant="countdown" color="primaryAccent">
-              {formatTotalHM(remainingMs)}
-            </Text>
-          </View>
         </Card>
 
         {/* Priority */}
         <Card style={{ padding: 16, gap: 8 }}>
-          <Label right={impact[0]} rightColor={impact[1]}>
-            Urgency Weight
-          </Label>
+          <Label>Priority</Label>
           <SegmentedControl<Priority>
             value={priority}
             onChange={(p) => {
@@ -330,74 +247,41 @@ export default function AddAssignmentScreen() {
             options={[
               { value: 'normal', label: 'Low', activeColor: colors.tertiaryContainer },
               { value: 'medium', label: 'Medium', activeColor: colors.secondary },
-              { value: 'high', label: 'High (Urgent)', icon: 'local_fire_department', activeColor: colors.error },
+              { value: 'high', label: 'High', activeColor: colors.error },
             ]}
           />
         </Card>
 
-        {/* Reminders */}
-        <Card style={{ padding: 16, gap: 16 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: colors.secondaryFixed, alignItems: 'center', justifyContent: 'center' }}>
-                <Icon name="notifications_active" size={14} color={colors.onSecondaryFixed} />
-              </View>
-              <Text variant="labelMd" weight="semibold">
-                Smart Companion Pings
-              </Text>
-            </View>
-            <Text variant="labelSm" color={reminder.enabled ? 'tertiary' : 'outline'}>
-              {reminder.enabled ? 'Active' : 'Paused'}
+        {/* Reminder */}
+        <Card style={{ padding: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+          <View style={{ flexShrink: 1 }}>
+            <Text variant="labelMd" weight="semibold">
+              Remind me
+            </Text>
+            <Text variant="bodySm" color="onSurfaceVariant">
+              {reminder.enabled ? `Starting ${formatDaysBefore(reminder.startDaysBefore)} the deadline, at ${formatHM(reminder.hour, reminder.minute)}` : 'Off'}
             </Text>
           </View>
-          <View style={{ gap: 8 }}>
-            <PickerRow
-              icon="history_toggle_off"
-              label="Reminder Start"
-              value={`${formatDaysBefore(reminder.startDaysBefore)}${isDefaultStart ? ' (default)' : ''}`}
-              trailing="unfold_more"
-              disabled={!reminder.enabled}
-              onPress={() => setStartOpen(true)}
-            />
-            <PickerRow
-              icon="alarm"
-              label="Reminder Time"
-              value={`${formatHM(reminder.hour, reminder.minute)}${isDefaultTime ? ' (default)' : ''}`}
-              trailing="expand_more"
-              disabled={!reminder.enabled}
-              onPress={() => picker.open('time', reminderTime, (d) => setReminder((r) => ({ ...r, hour: d.getHours(), minute: d.getMinutes() })))}
-            />
-          </View>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: 4 }}>
-            <View style={{ flexShrink: 1 }}>
-              <Text variant="labelMd" weight="medium">
-                Push Notification Alarm
-              </Text>
-              <Text variant="bodySm" color="onSurfaceVariant">
-                Sound pulse + high priority banner
-              </Text>
-            </View>
-            <Switch label="Push notification alarm" value={reminder.enabled} onValueChange={(v) => setReminder((r) => ({ ...r, enabled: v }))} />
-          </View>
+          <Switch label="Remind me" value={reminder.enabled} onValueChange={(v) => setReminder((r) => ({ ...r, enabled: v }))} />
         </Card>
 
-        {/* Buddy insight */}
-        <View style={{ padding: 16, borderRadius: 12, backgroundColor: colors.surfaceContainerLow, flexDirection: 'row', alignItems: 'center', gap: 16, overflow: 'hidden' }}>
-          <Image source={require('../assets/images/buddy-mascot.png')} style={{ width: 64, height: 64, borderRadius: 12 }} accessibilityLabel="Deadline Buddy mascot" />
-          <View style={{ flex: 1 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-              <Icon name="auto_awesome" size={14} color={colors.primaryAccent} />
-              <Text variant="labelSm" color="primaryAccent">
-                Buddy Insight
-              </Text>
-            </View>
-            <Text variant="bodySm" color="onSurfaceVariant" style={{ marginTop: 2 }}>
-              {remainingMs > 0 && remainingMs < 12 * 3_600_000
-                ? '"Tight window! Block out a focus sprint now and the deadline will feel a lot calmer."'
-                : `"Getting this scheduled now leaves your ${dayName(dueDate.getDay())} evening wide open!"`}
-            </Text>
-          </View>
-        </View>
+        {/* Notes */}
+        <Card style={{ padding: 16, gap: 4 }}>
+          <Label>Notes (optional)</Label>
+          <TextInput
+            value={description}
+            onChangeText={setDescription}
+            onFocus={() => setFocusField('desc')}
+            onBlur={() => setFocusField(null)}
+            placeholder="Anything you want to remember"
+            placeholderTextColor={colors.outline}
+            accessibilityLabel="Notes"
+            multiline
+            numberOfLines={2}
+            textAlignVertical="top"
+            style={[inputBase, { fontSize: 14, lineHeight: 22, minHeight: 56, backgroundColor: focusField === 'desc' ? colors.surfaceContainer : colors.surfaceContainerLow }, { outlineStyle: 'none' } as object]}
+          />
+        </Card>
 
         {/* Save */}
         <View style={{ gap: 8, paddingTop: 8 }}>
@@ -417,30 +301,13 @@ export default function AddAssignmentScreen() {
               ...Platform.select({ web: { boxShadow: '0px 4px 6px -1px rgba(0,0,0,0.12)' } as object, default: { shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 6, shadowOffset: { width: 0, height: 4 }, elevation: 3 } }),
             })}
           >
-            <Icon name={saved ? 'check' : 'bookmark_added'} size={20} color={colors.onPrimary} />
+            {saved ? <Icon name="check" size={20} color={colors.onPrimary} /> : null}
             <Text variant="headlineSm" color="onPrimary">
-              {saved ? (isEdit ? 'Changes Saved!' : 'Assignment Scheduled!') : isEdit ? 'Save Changes' : 'Save Assignment'}
+              {saved ? 'Saved' : 'Save'}
             </Text>
           </Pressable>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 4 }}>
-            <Icon name="offline_pin" size={14} color={colors.outline} />
-            <Text variant="labelSm" color="onSurfaceVariant" style={{ textAlign: 'center' }}>
-              Saved locally to device SQLite database. Fully offline.
-            </Text>
-          </View>
         </View>
 
-        <OptionSheet
-          visible={startOpen}
-          title="Reminder start"
-          selected={reminder.startDaysBefore}
-          options={INTERVALS.map((d) => ({ value: d, label: formatDaysBefore(d), hint: d === settings.reminderIntervalDays ? 'Default' : undefined }))}
-          onSelect={(d) => {
-            setReminder((r) => ({ ...r, startDaysBefore: d }));
-            setStartOpen(false);
-          }}
-          onClose={() => setStartOpen(false)}
-        />
         {picker.element}
 
         {/* New subject */}
