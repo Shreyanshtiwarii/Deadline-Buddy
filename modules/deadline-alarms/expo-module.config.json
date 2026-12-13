@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["DeadlineAlarmsModule"],
+    "appDelegateSubscribers": ["DeadlineAlarmsAppDelegate"]
+  },
+  "android": {
+    "modules": ["expo.modules.deadlinealarms.DeadlineAlarmsModule"]
+  }
+}

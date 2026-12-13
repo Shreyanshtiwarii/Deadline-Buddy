@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "Deadline Buddy",
+    "slug": "deadline-buddy",
+    "version": "1.0.0",
+    "scheme": "deadlinebuddy",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "backgroundColor": "#fcf8ff",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.deadlinebuddy.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.deadlinebuddy.app",
+      "versionCode": 1,
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#7657e8"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-sqlite",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#fcf8ff",
+          "dark": {
+            "image": "./assets/images/splash-icon.png",
+            "backgroundColor": "#12111a"
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "0a6d04c6-9b51-4c8b-be30-c1697d360c65"
+      }
+    }
+  }
+}

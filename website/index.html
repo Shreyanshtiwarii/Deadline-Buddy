@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deadline Buddy – Offline Assignment Deadline Planner for Android</title>
+    <meta
+      name="description"
+      content="Never miss an assignment deadline again. Deadline Buddy is an offline-first Android planner with real full-screen alarms, smart reminders, and zero tracking."
+    />
+    <meta name="theme-color" content="#7657e8" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Deadline Buddy" />
+    <meta property="og:title" content="Deadline Buddy – Offline Assignment Deadline Planner for Android" />
+    <meta
+      property="og:description"
+      content="An offline-first assignment deadline planner for Android with real full-screen alarms, smart daily reminders, and zero tracking. Free APK for Android 7+."
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Deadline Buddy – Offline Assignment Deadline Planner for Android" />
+    <meta
+      name="twitter:description"
+      content="Never miss an assignment deadline again. 100% offline Android planner with real alarms, no login, and no INTERNET permission."
+    />
+
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash before React hydrates -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('deadline-buddy-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || ((!stored || stored === 'system') && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Deadline Buddy",
+        "operatingSystem": "Android 7.0 and up",
+        "applicationCategory": "ProductivityApplication",
+        "softwareVersion": "1.0.0",
+        "description": "An offline-first assignment deadline planner for Android with real full-screen alarms, smart daily reminders, weekly load radar, and JSON backup.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-[#fcf8ff] text-[#1a1626] antialiased selection:bg-[#7657e8]/20 selection:text-[#5b3fd4] dark:bg-[#12111a] dark:text-[#F5F3FF] dark:selection:bg-[#7657e8]/35 dark:selection:text-[#F5F3FF]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

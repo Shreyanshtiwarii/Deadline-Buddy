@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" fill="none">
+  <defs>
+    <radialGradient id="alarm-glow" cx="50%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#7657e8" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#12111a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="360" height="760" fill="#12111a" />
+  <rect width="360" height="760" fill="url(#alarm-glow)" />
+
+  <!-- Top label -->
+  <text x="180" y="88" text-anchor="middle" fill="#c7b8ff" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5">DEADLINE ALARM</text>
+
+  <!-- Large Time -->
+  <text x="180" y="180" text-anchor="middle" fill="#F5F3FF" font-family="Inter, sans-serif" font-size="68" font-weight="700">8:00</text>
+  <text x="180" y="210" text-anchor="middle" fill="#A5A1B5" font-family="Inter, sans-serif" font-size="16" font-weight="500">PM · Daily Alert Time</text>
+
+  <!-- Concentric serene rings -->
+  <circle cx="180" cy="316" r="58" stroke="#7657e8" stroke-opacity="0.22" stroke-width="2" />
+  <circle cx="180" cy="316" r="42" fill="#7657e8" fill-opacity="0.24" stroke="#7657e8" stroke-width="2" />
+  <!-- Bell icon -->
+  <path d="M180 296c-9 0-16 7-16 16v9l-4 5h40l-4-5v-9c0-9-7-16-16-16z" stroke="#F5F3FF" stroke-width="2.4" stroke-linejoin="round" />
+  <path d="M175 330c1 3 3 4 5 4s4-1 5-4" stroke="#F5F3FF" stroke-width="2.4" stroke-linecap="round" />
+
+  <!-- Assignment Info Card -->
+  <rect x="28" y="406" width="304" height="122" rx="22" fill="#1D1B29" stroke="#373154" stroke-width="1.2" />
+  <text x="180" y="438" text-anchor="middle" fill="#fda4af" font-family="Inter, sans-serif" font-size="11" font-weight="600">HIGH PRIORITY · DUE TOMORROW</text>
+  <text x="180" y="468" text-anchor="middle" fill="#F5F3FF" font-family="Inter, sans-serif" font-size="17" font-weight="700">DBMS Normalization Report</text>
+  <text x="180" y="494" text-anchor="middle" fill="#A5A1B5" font-family="Inter, sans-serif" font-size="13">Database Systems · 1 subtask left</text>
+
+  <!-- Action Buttons: Snooze & Stop -->
+  <rect x="28" y="562" width="144" height="54" rx="16" fill="#272438" stroke="#3b3652" stroke-width="1" />
+  <text x="100" y="594" text-anchor="middle" fill="#F5F3FF" font-family="Inter, sans-serif" font-size="14" font-weight="600">Snooze 15m</text>
+
+  <rect x="188" y="562" width="144" height="54" rx="16" fill="#3b1d28" stroke="#612c3e" stroke-width="1" />
+  <text x="260" y="594" text-anchor="middle" fill="#fda4af" font-family="Inter, sans-serif" font-size="14" font-weight="600">Stop Alarm</text>
+
+  <!-- Primary Complete Button -->
+  <rect x="28" y="632" width="304" height="56" rx="18" fill="#7657e8" />
+  <text x="180" y="665" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="15" font-weight="700">Mark Complete</text>
+
+  <text x="180" y="720" text-anchor="middle" fill="#A5A1B5" font-family="Inter, sans-serif" font-size="11">Restored automatically after phone reboot</text>
+</svg>
