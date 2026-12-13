@@ -5,7 +5,7 @@
 export const DOUBLE_COUNT_WINDOW_MS = 10_000;
 export const APK_FILENAME = 'DeadlineBuddy.apk';
 export const DEFAULT_APK_URL =
-  'https://github.com/your-username/deadline-buddy/releases/latest/download/DeadlineBuddy.apk';
+  'https://github.com/Shreyanshtiwarii/Deadline-Buddy/releases/latest/download/DeadlineBuddy.apk';
 
 /**
  * Determines whether a download confirmation should increment the counter.

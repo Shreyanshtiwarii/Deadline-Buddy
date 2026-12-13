@@ -125,7 +125,7 @@ export const ConfirmDownloadModal: React.FC<ConfirmDownloadModalProps> = ({
                 : { opacity: 0, scale: 0.96, y: 8 }
             }
             transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-md rounded-2xl border border-[#e6def8] bg-white p-6 shadow-2xl dark:border-[#2e2a42] dark:bg-[#1D1B29]"
+            className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-[#e6def8] bg-white p-6 shadow-2xl dark:border-[#2e2a42] dark:bg-[#1D1B29]"
           >
             <button
               type="button"

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 interface AppIconProps {
   className?: string;
@@ -8,6 +8,8 @@ interface AppIconProps {
  * Brand squircle icon for Deadline Buddy (clock + calm checkmark motif).
  */
 export const AppIcon: React.FC<AppIconProps> = ({ className = 'h-9 w-9' }) => {
+  // Unique per instance: a shared id breaks the gradient when one copy is hidden
+  const gradientId = useId();
   return (
     <svg
       viewBox="0 0 64 64"
@@ -17,7 +19,7 @@ export const AppIcon: React.FC<AppIconProps> = ({ className = 'h-9 w-9' }) => {
     >
       <defs>
         <linearGradient
-          id="deadline-buddy-icon-grad"
+          id={gradientId}
           x1="6"
           y1="4"
           x2="58"
@@ -28,7 +30,7 @@ export const AppIcon: React.FC<AppIconProps> = ({ className = 'h-9 w-9' }) => {
           <stop offset="100%" stopColor="#6142d4" />
         </linearGradient>
       </defs>
-      <rect width="64" height="64" rx="16" fill="url(#deadline-buddy-icon-grad)" />
+      <rect width="64" height="64" rx="16" fill={`url(#${gradientId})`} />
       <circle
         cx="32"
         cy="34"

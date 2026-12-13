@@ -86,9 +86,14 @@ export const Screenshots: React.FC = () => {
   const handleScroll = () => {
     const track = trackRef.current;
     if (!track) return;
-    const cardWidth = 288;
-    const idx = Math.round(track.scrollLeft / cardWidth);
-    const clamped = Math.max(0, Math.min(SCREENSHOTS.length - 1, idx));
+    // Card width differs by screen size, so find the card nearest to the current scroll position
+    const cards = Array.from(track.children) as HTMLElement[];
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    const distance = (card: HTMLElement) =>
+      Math.abs(card.offsetLeft - track.offsetLeft - track.scrollLeft);
+    const clamped = atEnd
+      ? cards.length - 1
+      : cards.reduce((best, card, i) => (distance(card) < distance(cards[best]) ? i : best), 0);
     if (clamped !== activeIndex) {
       setActiveIndex(clamped);
     }
@@ -140,7 +145,7 @@ export const Screenshots: React.FC = () => {
         <div
           role="tablist"
           aria-label="Jump to app screen"
-          className="mt-6 flex flex-wrap items-center gap-1.5"
+          className="no-scrollbar mt-6 flex items-center gap-1.5 overflow-x-auto sm:flex-wrap"
         >
           {SCREENSHOTS.map((screen, idx) => {
             const active = idx === activeIndex;
@@ -151,7 +156,7 @@ export const Screenshots: React.FC = () => {
                 role="tab"
                 aria-selected={active}
                 onClick={() => scrollToIndex(idx)}
-                className={`rounded-xl px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                className={`rounded-xl px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer shrink-0 ${
                   active
                     ? 'bg-[#7657e8] text-white shadow-xs'
                     : 'bg-[#f3edff]/80 text-[#524a68] hover:bg-[#ebe1ff] dark:bg-[#1D1B29] dark:text-[#A5A1B5] dark:hover:bg-[#27233a] dark:hover:text-[#F5F3FF]'

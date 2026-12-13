@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Download, Menu, X } from 'lucide-react';
 import { AppIcon } from '../components/AppIcon';
@@ -24,9 +24,24 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
+  // Close the mobile menu on Escape, or when the screen grows to desktop width
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const close = () => setMobileMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    const onChange = () => desktop.matches && close();
+    document.addEventListener('keydown', onKey);
+    desktop.addEventListener('change', onChange);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      desktop.removeEventListener('change', onChange);
+    };
+  }, [mobileMenuOpen]);
+
   return (
     <header className="sticky top-0 z-40 border-b border-[#e8e1f8]/80 bg-[#fcf8ff]/80 backdrop-blur-md transition-colors dark:border-[#262338]/90 dark:bg-[#12111a]/80">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 min-[360px]:px-4 sm:gap-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <a
           href="#"
@@ -73,7 +88,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#7657e8] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#6445d6] whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Download</span>
+            <span className="max-[359px]:sr-only">Download</span>
           </button>
           <button
             type="button"
@@ -101,7 +116,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
-            className="border-t border-[#e8e1f8] bg-[#fcf8ff]/95 px-4 pt-3 pb-5 shadow-lg backdrop-blur-lg md:hidden dark:border-[#262338] dark:bg-[#12111a]/95"
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-[#e8e1f8] bg-[#fcf8ff]/95 px-4 pt-3 pb-5 shadow-lg backdrop-blur-lg md:hidden dark:border-[#262338] dark:bg-[#12111a]/95"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => (
@@ -116,7 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               ))}
             </nav>
 
-            <div className="mt-4 flex items-center justify-between border-t border-[#e8e1f8] pt-4 dark:border-[#262338]">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#e8e1f8] pt-4 dark:border-[#262338]">
               <span className="text-xs font-medium text-[#605878] dark:text-[#A5A1B5]">
                 Appearance
               </span>
